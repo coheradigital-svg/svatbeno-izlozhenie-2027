@@ -58,7 +58,7 @@
       render();
     })();
 
-    /* ---- Формата: отваря пощата с готово писмо; нищо не се праща само ------ */
+    /* ---- Формата: праща направо до event@horizont.bg (FormSubmit) ---------- */
     (function () {
       var f = root.querySelector('[data-hz-form]'); if (!f) return;
       var done = f.querySelector('[data-hz-done-box]'), copy = f.querySelector('[data-hz-copy]'), last = '';
@@ -85,11 +85,21 @@
         var subj = pro ? 'Изложител: Сватбено изложение 2027' : 'Въпрос: Сватбено изложение 2027';
         last = 'Име: ' + name.value.trim() + '\nТелефон: ' + tel.value.trim() + '\n' +
           (pro ? 'Предлагам услуги за сватби' : 'Планирам сватба') + '\n\n' + msg.value.trim();
-        var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(last);
-        // проверките задават __hzNoNav, за да не отварят пощенска програма
-        if (window.__hzNoNav) window.__hzNav = href;
-        else { try { window.location.href = href; } catch (err) {} }
-        if (done) done.hidden = false;
+        var btn = f.querySelector('[type="submit"]'), note = done && done.querySelector('p');
+        function show(t) { if (note) note.textContent = t; if (done) done.hidden = false; }
+        if (window.__hzNoNav) { window.__hzNav = 'send'; show('Получихме съобщението ви. Благодарим!'); return; }
+        if (btn) btn.disabled = true;
+        fetch('https://formsubmit.co/ajax/' + TO, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: subj, _template: 'table', _captcha: 'false',
+            'Име': name.value.trim(), 'Телефон': tel.value.trim(),
+            'Кой пише': pro ? 'Предлагам услуги за сватби' : 'Планирам сватба', 'Съобщение': msg.value.trim() })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (String(d.success) !== 'true') throw new Error('x');
+          show('Получихме съобщението ви. Благодарим!'); f.reset(); if (copy) copy.hidden = true;
+        }).catch(function () {
+          show('Съобщението не се изпрати. Обадете се на 0884 754 075 или пишете на event@horizont.bg.'); if (copy) copy.hidden = false;
+        }).then(function () { if (btn) btn.disabled = false; });
       });
       if (copy) copy.addEventListener('click', function () {
         var t = 'До: ' + TO + '\n\n' + last;

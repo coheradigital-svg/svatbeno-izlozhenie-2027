@@ -1,5 +1,5 @@
 <!-- wp:html -->
-<link rel="stylesheet" href="https://coheradigital-svg.github.io/svatbeno-izlozhenie-2027/assets/hz-expo.css"><style id="hz-wp">html,body{margin:0;padding:0;background:#0b1d16}#page-container{padding-top:0!important}.main_title,#sidebar,#comment-wrap{display:none!important}body>*:not(#page-container):not(#wpadminbar):not(script):not(link):not(style){display:none!important}html{overflow-x:hidden}</style><script>(function(){function k(){[].forEach.call(document.styleSheets,function(s){var n=s.ownerNode||{},h=s.href||"";if(h.indexOf("hz-expo.css")>-1||n.id==="hz-wp"||/admin-bar|dashicons/.test(n.id||""))return;s.disabled=true})}k();document.addEventListener("DOMContentLoaded",k);window.addEventListener("load",k)})();</script><script src="https://coheradigital-svg.github.io/svatbeno-izlozhenie-2027/assets/hz-expo.js" defer></script>
+<link rel="stylesheet" href="https://coheradigital-svg.github.io/svatbeno-izlozhenie-2027/assets/hz-expo.css"><style id="hz-wp">html,body{margin:0;padding:0;background:#0b1d16}#page-container{padding-top:0!important}.main_title,#sidebar,#comment-wrap{display:none!important}body>*:not(#page-container):not(#wpadminbar):not(script):not(link):not(style){display:none!important}html{overflow-x:hidden}</style><script>(function(){function k(){[].forEach.call(document.styleSheets,function(s){var n=s.ownerNode||{},h=s.href||"";if(h.indexOf("hz-expo.css")>-1||n.id==="hz-wp"||/admin-bar|dashicons/.test(n.id||""))return;s.disabled=true})}k();document.addEventListener("DOMContentLoaded",k);window.addEventListener("load",k)})();</script><script src="https://coheradigital-svg.github.io/svatbeno-izlozhenie-2027/assets/hz-expo.js?v=2" defer></script>
 <div class="hz-expo" lang="bg">
 <div class="hz-c">
 
@@ -262,11 +262,11 @@
         <div class="hz-field"><label for="hz-f-name">Име</label><input id="hz-f-name" name="name" type="text" autocomplete="name" required><small class="hz-err" hidden>Напишете името си.</small></div>
         <div class="hz-field"><label for="hz-f-tel">Телефон</label><input id="hz-f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required><small class="hz-err" hidden>Напишете телефон.</small></div>
         <div class="hz-field"><label for="hz-f-msg">Съобщение</label><textarea id="hz-f-msg" name="msg" rows="4"></textarea></div>
-        <button type="submit" class="hz-btn hz-btn--gold hz-form__go"><svg class="hz-ico" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M224,56l-96,88L32,56Z" opacity="0.2"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>Изпратете по имейл</button>
+        <button type="submit" class="hz-btn hz-btn--gold hz-form__go"><svg class="hz-ico" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M224,56l-96,88L32,56Z" opacity="0.2"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>Изпратете</button>
         <p class="hz-small">Бутонът отваря вашата поща с готово писмо до event@horizont.bg.</p>
         <div class="hz-form__done" data-hz-done-box hidden role="status">
           <p>Ако пощата ви не се отвори, копирайте текста и го пратете на event@horizont.bg.</p>
-          <button type="button" class="hz-btn hz-btn--plain" data-hz-copy>Копирайте текста</button>
+          <button type="button" class="hz-btn hz-btn--plain" data-hz-copy hidden>Копирайте текста</button>
         </div>
       </form>
     </div>
