@@ -131,6 +131,13 @@
       });
     })();
 
+    /* ---- бутоните към формата избират кой пише ---------------------------- */
+    $$('[data-hz-who]', root).forEach(function (a) {
+      a.addEventListener('click', function () {
+        var r = root.querySelector('[name="hz-who"][value="' + a.getAttribute('data-hz-who') + '"]'); if (r) r.checked = true;
+      });
+    });
+
     /* ---- „Ще присъствам“: докато адресът на FB събитието е „#“, кликът не мести страницата ---- */
     $$('[data-hz-fb]', root).forEach(function (a) {
       a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); });
