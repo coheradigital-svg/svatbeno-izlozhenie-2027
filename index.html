@@ -11,7 +11,7 @@
 <!-- Шрифтовете и стиловете са локални; няма външни CDN. В WordPress: CSS и JS се закачат към страницата, а <div class="hz-expo"> влиза като блок. -->
 <link rel="preload" href="assets/fonts/hz-playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hz-manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/hz-expo.css?v=5">
+<link rel="stylesheet" href="assets/hz-expo.css?v=6">
 <!-- Само за самостоятелната страница (в WordPress не се пренася): -->
 <style>body{margin:0;background:#0b1d16}</style>
 <script src="assets/hz-expo.js" defer></script>
@@ -109,19 +109,19 @@
       <div class="hz-check__intro" data-hz-rise>
         <p class="hz-kicker">Сватбеният чеклист</p>
         <h2 class="hz-h2" id="hz-check-t">Какво още ви остава за сватбата?</h2>
-        <p class="hz-lead">Отметнете това, което вече сте избрали. Останалото ще намерите на изложението.</p>
+        <p class="hz-lead">Отбележете какво ви остава. Всичко това ще го има на изложението, а предложения можете да получите и по имейл.</p>
       </div>
       <div class="hz-check__side" data-hz-rise>
         <div class="hz-meter" aria-live="polite">
           <p class="hz-meter__num"><strong data-hz-done>0</strong> <span>от <span data-hz-total>13</span></span></p>
-          <p class="hz-meter__lbl" data-hz-meter-lbl>Отметнати</p>
+          <p class="hz-meter__lbl" data-hz-meter-lbl>Отбелязани</p>
           <div class="hz-meter__bar" aria-hidden="true"><span data-hz-bar></span></div>
         </div>
         <div class="hz-actions">
-          <a class="hz-btn hz-btn--gold" href="#hz-kontakt" data-hz-fb data-hz-who="gost">Ще присъствам</a>
+          <a class="hz-btn hz-btn--gold" href="#hz-kontakt" data-hz-who="gost">Изпратете списъка</a>
           <button type="button" class="hz-btn hz-btn--plain" data-hz-reset>Изчистете отметките</button>
         </div>
-        <p class="hz-small">Отметките се пазят само в този браузър.</p>
+        <p class="hz-small">Списъкът тръгва към Хоризонт заедно с формата за записване.</p>
       </div>
       <ul class="hz-list" data-hz-check>
         <li><label><input type="checkbox" value="roklya"><span class="hz-list__box"><svg class="hz-ico" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Z" opacity="0.2"/><path d="M205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z"/></svg></span><span class="hz-list__ico"><svg class="hz-ico" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M200,224H56a8,8,0,0,1-7.35-11.15L96,112,73.14,76.12a8,8,0,0,1,0-8.24L96,35.23,103,44a32,32,0,0,0,50,0l7-8.76,22.86,32.65a8,8,0,0,1,0,8.24L160,112l47.34,100.85A8,8,0,0,1,200,224Z" opacity="0.2"/><path d="M214.7,209.7a1.89,1.89,0,0,0-.11-.25l-45.48-96.86,20.5-32.18.11-.18a16,16,0,0,0,0-16.46c-.09-.16-.2-.32-.3-.47L168,32.7V8a8,8,0,0,0-16,0V32.42L146.74,39a24,24,0,0,1-37.48,0L104,32.42V8A8,8,0,0,0,88,8V32.7L66.58,63.3c-.1.15-.21.31-.3.47a16,16,0,0,0,0,16.46l.11.18,20.5,32.18L41.41,209.45a1.89,1.89,0,0,0-.11.25A16,16,0,0,0,56,232H200a16,16,0,0,0,14.71-22.3ZM80,72,96.43,48.57l.33.42a40,40,0,0,0,62.48,0l.33-.42L176,72l-20.38,32H100.39ZM56,216l45.07-96h53.84L200,216Z"/></svg></span><span class="hz-list__t">Рокля и аксесоари</span></label></li>
@@ -280,6 +280,8 @@
         </fieldset>
         <div class="hz-field"><label for="hz-f-name">Име</label><input id="hz-f-name" name="name" type="text" autocomplete="name" required><small class="hz-err" hidden>Напишете името си.</small></div>
         <div class="hz-field"><label for="hz-f-tel">Телефон</label><input id="hz-f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required><small class="hz-err" hidden>Напишете телефон.</small></div>
+        <div class="hz-field"><label for="hz-f-mail">Имейл</label><input id="hz-f-mail" name="mail" type="email" autocomplete="email" inputmode="email"></div>
+        <p class="hz-form__list" data-hz-mylist hidden></p>
         <div class="hz-field"><label for="hz-f-msg">Съобщение</label><textarea id="hz-f-msg" name="msg" rows="4"></textarea></div>
         <button type="submit" class="hz-btn hz-btn--gold hz-form__go"><svg class="hz-ico" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M224,56l-96,88L32,56Z" opacity="0.2"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>Изпратете</button>
         <div class="hz-form__done" data-hz-done-box hidden role="status">

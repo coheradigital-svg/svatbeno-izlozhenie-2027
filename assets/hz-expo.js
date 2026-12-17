@@ -46,13 +46,18 @@
         if (outDone) outDone.textContent = n;
         if (outTotal) outTotal.textContent = t;
         if (bar) bar.style.setProperty('--p', t ? n / t : 0);
-        if (lbl) lbl.textContent = n === t ? 'Отметнали сте всичко.' : lbl0;
+        if (lbl) lbl.textContent = n === t ? 'Отбелязахте всичко.' : lbl0;
       }
       var st = load();
       boxes.forEach(function (b) {
         b.checked = !!st[b.value];
         b.addEventListener('change', function () { var o = load(); o[b.value] = b.checked; save(o); render(); });
       });
+      var mine = root.querySelector('[data-hz-mylist]');
+      function picked() { return boxes.filter(function (b) { return b.checked; }).map(function (b) { var t = b.closest('label').querySelector('.hz-list__t'); return t ? t.textContent.trim() : b.value; }); }
+      root.__hzPicked = picked;
+      var render0 = render;
+      render = function () { render0(); if (mine) { var p = picked(); mine.hidden = !p.length; mine.textContent = p.length ? 'Вашият списък: ' + p.join(', ') + '.' : ''; } };
       var reset = root.querySelector('[data-hz-reset]');
       if (reset) reset.addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); save({}); render(); });
       render();
@@ -93,7 +98,8 @@
           method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ _subject: subj, _template: 'table', _captcha: 'false',
             'Име': name.value.trim(), 'Телефон': tel.value.trim(),
-            'Кой пише': pro ? 'Предлагам услуги за сватби' : 'Планирам сватба', 'Съобщение': msg.value.trim() })
+            'Имейл': (field('mail') && field('mail').value.trim()) || '-', 'Кой пише': pro ? 'Предлагам услуги за сватби' : 'Планирам сватба',
+            'Списък от чеклиста': (root.__hzPicked ? root.__hzPicked().join(', ') : '') || '-', 'Съобщение': msg.value.trim() || '-' })
         }).then(function (r) { return r.json(); }).then(function (d) {
           if (String(d.success) !== 'true') throw new Error('x');
           show('Получихме съобщението ви. Благодарим!'); f.reset(); if (copy) copy.hidden = true;
@@ -135,6 +141,16 @@
     $$('[data-hz-who]', root).forEach(function (a) {
       a.addEventListener('click', function () {
         var r = root.querySelector('[name="hz-who"][value="' + a.getAttribute('data-hz-who') + '"]'); if (r) r.checked = true;
+      });
+    });
+    /* всяка връзка към формата я показва сама и слага курсора в „Име“ (темата на сайта не пипа скрола) */
+    $$('a[href="#hz-kontakt"]', root).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var f = root.querySelector('[data-hz-form]'), n = f && f.querySelector('[name="name"]');
+        if (!f) return;
+        f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { try { n.focus({ preventScroll: true }); } catch (err) {} }, 700);
       });
     });
 
