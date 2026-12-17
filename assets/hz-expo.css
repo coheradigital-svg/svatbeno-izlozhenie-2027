@@ -429,7 +429,7 @@
 .hz-expo .hz-facts li:first-child { padding-left: 0; border-left: 0; }
 .hz-expo .hz-facts li:last-child { padding-right: 0; }
 .hz-expo .hz-facts .hz-ico { display: none; }
-.hz-expo .hz-facts li.hz-facts__free { background: none; color: var(--au2); font: italic 600 1.16rem/1.2 var(--serif); letter-spacing: 0; }
+.hz-expo .hz-facts li.hz-facts__free { flex: 1 1 100%; padding-left: 0; border-left: 0; background: none; color: var(--au2); font: italic 600 1.22rem/1.2 var(--serif); letter-spacing: 0; }
 @container hz (max-width: 47.99rem) {
   .hz-expo .hz-facts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; width: auto; padding: .95rem 0; }
   .hz-expo .hz-facts li, .hz-expo .hz-facts li:first-child { padding: 0; border-left: 0; font-size: .98rem; }
